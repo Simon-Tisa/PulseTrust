@@ -253,3 +253,16 @@ body.flat #mechanism>*:not(.explore){display:none}body.flat #internals .lede{dis
  #result .lede{margin-top:0}
  .pick:focus:not(:focus-visible){outline:none}
 }
+
+footer{color:#5a605e}
+footer .showcase{color:#3a423f;font-weight:525}
+footer .showcase:hover{color:#bd410e}
+footer .showcase svg{color:#c34112}
+.standalone footer .showcase{display:none}
+@media(max-width:800px){
+ body:not(.standalone) footer{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;padding:10px 0;font-size:12px}
+ body:not(.standalone) footer a{min-height:36px}
+ body:not(.standalone) footer a:nth-child(even){justify-content:flex-end;text-align:right}
+ body:not(.standalone) footer a svg{flex:none}
+}
+@media print{footer .showcase{display:none}}

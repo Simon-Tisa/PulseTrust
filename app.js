@@ -72,9 +72,12 @@ const work=window.PulseWorkbench({
  document.addEventListener('keydown',e=>{if(more.open&&e.key==='Escape'){more.open=false;more.querySelector('summary').focus()}});
  const posters={inside:'assets/inside.png',test:'assets/pair.png',answer:'assets/answer.png'};
 function fallbackImage(){if(!scene)$('#poster').src=posters[page==='inside'?'inside':pick<0?'test':'answer']}
+// Deep links remain stable. The public exhibit starts with the watch test.
+const exhibit=location.hostname==='simon-tisa.github.io' && location.pathname.startsWith('/PulseTrust/');
+if(location.protocol==='file:') document.body.classList.add('standalone');
 function go(){
  const prev=page;
- page=['#test','#inside','#method','#lab','#arena','#decide','#report'].includes(location.hash)||personal.active(location.hash.slice(1))?location.hash.slice(1):'archive';
+ page=['#test','#inside','#method','#lab','#arena','#decide','#report'].includes(location.hash)||personal.active(location.hash.slice(1))?location.hash.slice(1):(exhibit?'test':'archive');
  page=personal.route(page);
  personal.header(page,lang);
  all('main>section').forEach(el=>el.hidden=el.id!==(personal.active(page)?'personal':page==='inside'?'test':work.active(page)?'work':page));

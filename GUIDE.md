@@ -4,6 +4,8 @@ Explore your health records over time in **Personal**. Switch to **Enterprise** 
 
 ## Open the prototype
 
+The [public demo](https://simon-tisa.github.io/PulseTrust/) starts with the two-watch test. Choose a watch, then open the signal lab. To jump straight to the release decision, [change the quality cutoff](https://simon-tisa.github.io/PulseTrust/case/). You can also [watch the short film](https://simon-tisa.github.io/PulseTrust/film/) with captions. Choose **Personal** for the separate archive.
+
 Open `index.html` from the source folder or double-click `PulseTrust.html` from the release. The application works offline, including CSV import. The 3D model uses WebGL with a pre-rendered fallback. The interface opens in English and supports Chinese through **EN / 中**.
 
 ## Personal · Start with a wearable

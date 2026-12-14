@@ -63,7 +63,7 @@ Open `release/PulseTrust.html`. The prototype bundles its fonts, sample data and
 | Question | Start here |
 |:--|:--|
 | How were the signals aligned and the estimators compared? | [Signal processing and evaluation](research/README.md) · [Python cohort builder](research/arena.py) |
-| How does an episode become a miss? | [Alert logic](validation.js) · [Unit tests](tools/policy-test.cjs) |
+| How does an episode become a miss? | [Alert logic](validation.js) · [Unit tests](tools/policy-test.cjs) · [Check the film’s numbers](tools/timing-test.cjs) |
 | What if my team already has reference labels and predictions? | [Import guide](GUIDE.md#test-another-pair-of-versions) · [CSV parser](import.js) |
 | How do the watch layers and time rings work? | [3D watch](watches.js) · [Teardown notes](research/teardown.md) · [Archive](rings.js) |
 | How are personal files handled? | [File parsing](health-import.js) · [Storage](archive-store.js) · [Data export](transfer.js) |
@@ -72,6 +72,7 @@ Run the core checks from the repository root with Node.js 22+ and Python 3.9+. S
 
 ```sh
 node tools/policy-test.cjs
+node tools/timing-test.cjs
 node tools/import-test.cjs
 node tools/health-import-test.cjs
 python3 research/test_records.py

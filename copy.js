@@ -1,5 +1,6 @@
 window.COPY={
 en:{
+tour:"Watch film · 1:37",experiment:"Timing experiment",
 inside:"Inside",model:"Concept model  /  3D",insideTitle:"Behind <br>the <em>number.</em>",insideBody:"Drag to reveal the skin-facing optics. Select a layer to inspect it.",part1:"Display · Shows the heart rate estimate.",part2:"Battery · Powers the watch.",part3:"Board · Processes pulse and motion signals.",part4:"Optics · Four LEDs and two light detectors.",assembled:"Assembled",exploded:"Exploded",dragPart:"Separate the layers",
 test:"The test",lab:"Signals",arena:"Compare",decide:"Alerts",report:"Report",goCompare:"Compare both algorithms",method:"Method",eyebrow:"Wearable algorithm testing",question:"Which watch <br>do you <em>trust?</em>",
 hook:"Same person. Two moments. Both watches show <strong>61 BPM</strong>. Only one is close to the heart rate measured at the chest.",
@@ -20,6 +21,7 @@ special:"The cycling reading passes the filter, yet the wrist estimate is off by
 ppgLab:"Wrist pulse",motionLab:"Motion",rLab:"ECG beats",cut:"Minimum score",replay:"Replay time",unavailable:"No windows pass. Average error is undefined.",status:"Playback"
 },
 zh:{
+tour:"看短片 · 1:37",experiment:"试调提醒阈值",
 inside:"拆解",model:"3D 概念示意",insideTitle:"读数是怎么<br>来的？",insideBody:"拖动滑块，让光学模组翻至贴肤面。点选部件放大。",part1:"屏幕 · 显示估算心率",part2:"电池 · 为整表供电",part3:"主板 · 处理脉搏波与运动信号",part4:"光学模组 · 四颗 LED 与两颗光电二极管",assembled:"合拢",exploded:"拆开",dragPart:"调整拆解程度",
 test:"盲测",lab:"信号",arena:"算法对比",decide:"提醒模拟",report:"评测报告",goCompare:"对比两种算法",method:"方法",eyebrow:"可穿戴算法评测",question:"你更相信 <br>哪块手表？",
 hook:"同一个人在两个时刻，腕部读数都是 <strong>61 次/分</strong>。只有一次接近胸部心电记录，试着选出它。",a:"手表 A",b:"手表 B",rotate:"拖动旋转",answer:"手表 A <br>更接近。",
