@@ -14,7 +14,7 @@ Two eight-second windows from the same person produce the same wrist estimate. I
 
 [![Wrist optical signals and chest beat times for two eight-second windows](media/signals.png)](https://simon-tisa.github.io/PulseTrust/#lab)
 
-The two clips were selected after inspection to explain a failure. To investigate the broader pattern, switch to the [cohort report](https://simon-tisa.github.io/PulseTrust/#report) and select **Cycling**.
+I picked these clips after inspecting the signals. The optical estimate passes the default quality cutoff in both, even though one is over 60 bpm off. [Open the cycling report](https://simon-tisa.github.io/PulseTrust/?sample=cycling#report) to see how the pattern changes across people.
 
 ## Decide whether to ship
 
@@ -35,6 +35,17 @@ Across 3,424 overlapping cycling windows from 15 people, a motion-aware tracker 
 [![Cycling review in the browser with lower error and two more missed episodes](media/review.jpg)](https://simon-tisa.github.io/PulseTrust/?sample=cycling#report)
 
 The simulation uses an illustrative 110–135 bpm band, three consecutive updates and a quality cutoff of 50. The score measures spectral concentration and motion overlap. It is not a probability. The product and the alert policy are research prototypes for engineering review only.
+
+## Trace the signal through the watch
+
+<a href="https://simon-tisa.github.io/PulseTrust/#inside">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="media/layers.webp">
+    <img width="100%" src="media/layers.jpg" alt="An exploded 3D watch with a display, battery, board, optical module and strap. Rotate the model.">
+  </picture>
+</a>
+
+The [exploded view](https://simon-tisa.github.io/PulseTrust/#inside) illustrates the signal path. The recordings came from an Empatica E4 wristband. The watch face, component layout and motion are design choices. [Hardware references](research/teardown.md)
 
 ## Keep a personal record across devices
 
