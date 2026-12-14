@@ -1,0 +1,21 @@
+# Local builds and private exports
+.DS_Store
+.env*
+.venv/
+node_modules/
+__pycache__/
+*.npz
+*.npy
+*.pkl
+*.fit
+*.xml
+*.zip
+*.csv
+*.pdf
+*.mov
+*.mp4
+release/
+captures/
+private/
+downloads/
+!media/PulseTrust.mp4
