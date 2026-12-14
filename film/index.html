@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171b1b">
+<title>Two seconds late | A PulseTrust film by Zhongguo Cai</title>
+<meta name="description" content="Two heart rate estimates. One misleading number. A 97-second tour of a wearable release test and a personal record archive.">
+<meta property="og:title" content="Two seconds late | PulseTrust">
+<meta property="og:image" content="https://simon-tisa.github.io/PulseTrust/film/poster.jpg">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<header><a class="logo" href="../#test"><img alt="" width="32" height="32" src="../assets/mark.svg">PulseTrust</a><nav aria-label="Project"><a href="../case/">Timing experiment</a><a href="../#test">Open demo <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+<div class="screening">
+<div class="screen">
+<video src="../media/PulseTrust.mp4" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Two seconds late, narrated in English with open captions" aria-describedby="film-caption">
+<a href="../media/PulseTrust.mp4">Play MP4</a>
+</video>
+<button type="button" id="play" hidden aria-label="Play Two seconds late"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M11 6 32 19 11 32Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="currentColor"/></svg></button>
+</div>
+<div class="chapters">
+<div class="label">01:37 &nbsp; / &nbsp; Zhongguo Cai</div>
+<h1>Two seconds <em>late.</em></h1>
+<div class="menu" aria-label="Jump to a chapter" role="group"><button class="jump" type="button" data-start="0.000" aria-current="true"><span>00:00</span>Two readings of 61</button>
+<button class="jump" type="button" data-start="16.367" ><span>00:16</span>Inside the watch</button>
+<button class="jump" type="button" data-start="30.367" ><span>00:30</span>The release test</button>
+<button class="jump" type="button" data-start="43.700" ><span>00:44</span>Two seconds late</button>
+<button class="jump" type="button" data-start="58.767" ><span>00:59</span>Change the cutoff</button>
+<button class="jump" type="button" data-start="73.067" ><span>01:13</span>Switching devices</button>
+</div>
+</div>
+</div>
+<div class="after"><p id="film-caption">English audio and captions</p><div class="downloads"><a href="../media/PulseTrust.mp4">Open MP4</a><a download="PulseTrust.vtt" href="English.vtt">Captions (.vtt)</a></div></div>
+<div class="details">
+<article>
+<h2>Would you ship it?</h2>
+<p>A wrist algorithm improves average accuracy but misses more cycling alerts. Follow the replay, then decide which tradeoff you would accept.</p>
+<a class="run" href="../case/">Try the cutoff yourself <span aria-hidden="true">↗</span></a>
+</article>
+<div>
+<details><summary>Read the transcript</summary><h3>00:00 &nbsp; Two readings of 61</h3><p>Both watches say sixty-one. Which reading would you trust? These are two moments in the same person's day. When the wearer was reading, a chest ECG showed 60 beats a minute. On a bike ride, it showed 125.</p>
+<h3>00:16 &nbsp; Inside the watch</h3><p>PulseTrust helps wearable teams investigate errors like this. The first algorithm picks the strongest rhythm in the wrist signal. The second uses motion and recent readings to track a more plausible pulse.</p>
+<h3>00:30 &nbsp; The release test</h3><p>Let's check both versions on cycling data from fifteen people. Average error falls by nearly thirty-nine percent. But of fifty-four episodes that should have triggered an alert, the new version misses two more.</p>
+<h3>00:44 &nbsp; Two seconds late</h3><p>Open one of the two new misses. Here, the watch needs three high readings in a row. The first reading scores 46, just below the cutoff of 50. That delays the alert by two seconds. By then, the episode is over.</p>
+<h3>00:59 &nbsp; Change the cutoff</h3><p>Lower the cutoff to 46, and this alert arrives on time. Across all riders, we miss five fewer episodes, but trigger six more false alerts. I'd hold the release and test the timing on new wearers.</p>
+<h3>01:13 &nbsp; Switching devices</h3><p>On the personal side, what happens when you switch devices? Preview a file, check for gaps, then save the records in this browser. Compare this week's sleep with last week's, even if you switch devices. Reviewing your records earns accessories for Pip. You get the same reward on a rough week. A number is only useful if you know when to trust it.</p>
+</details>
+<details><summary>What’s in the film?</summary>
+<p>This film combines the running prototype with animated views of its 3D models and charts. The watch design illustrates the signal path. Both readings come from one research participant, at different times. The alert policy is a simulated product test. The personal archive uses synthetic records.</p>
+<p>Wrist and chest data excerpted and aligned for the replay, with derived estimates and alerts. A. Reiss, I. Indlekofer and P. Schmidt (2019), <a href="https://doi.org/10.24432/C53890">PPG-DaLiA</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/Simon-Tisa/PulseTrust/tree/main/research">Read the method</a>.</p>
+</details>
+</div>
+</div>
+</main>
+<footer><span>PulseTrust &nbsp; / &nbsp; 2026</span><a href="https://github.com/Simon-Tisa/PulseTrust">GitHub <span aria-hidden="true">↗</span></a></footer>
+<script src="player.js"></script>
+</body></html>

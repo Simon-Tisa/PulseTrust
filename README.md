@@ -1,6 +1,6 @@
 <a href="https://simon-tisa.github.io/PulseTrust/#test"><img width="100%" src="media/cover.jpg" alt="PulseTrust. Two readings, both 61 bpm. Which would you trust?"></a>
 
-**[Play the demo](https://simon-tisa.github.io/PulseTrust/#test)** · **[Change the alert rule](https://simon-tisa.github.io/PulseTrust/case/)** · **[Open a sample archive](https://simon-tisa.github.io/PulseTrust/#archive)** · [Methods](research/README.md) · [User guide](GUIDE.md)
+**[Play the demo](https://simon-tisa.github.io/PulseTrust/#test)** · **[Watch the 97-second film](https://simon-tisa.github.io/PulseTrust/film/)** · **[Change the alert rule](https://simon-tisa.github.io/PulseTrust/case/)** · **[Open a sample archive](https://simon-tisa.github.io/PulseTrust/#archive)** · [Methods](research/README.md) · [User guide](GUIDE.md)
 
 # PulseTrust
 

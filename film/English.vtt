@@ -1,0 +1,90 @@
+WEBVTT
+
+00:00:00.560 --> 00:00:04.157
+Both watches say sixty-one.
+Which reading would you trust?
+
+00:00:04.590 --> 00:00:07.480
+These are two moments in the same person's day.
+
+00:00:07.937 --> 00:00:12.387
+When the wearer was reading,
+a chest ECG showed 60 beats a minute.
+
+00:00:12.600 --> 00:00:15.834
+On a bike ride, it showed 125.
+
+00:00:16.627 --> 00:00:20.629
+PulseTrust helps wearable teams
+investigate errors like this.
+
+00:00:21.040 --> 00:00:24.914
+The first algorithm picks the
+strongest rhythm in the wrist signal.
+
+00:00:25.147 --> 00:00:30.023
+The second uses motion and recent
+readings to track a more plausible pulse.
+
+00:00:30.457 --> 00:00:34.309
+Let's check both versions on
+cycling data from fifteen people.
+
+00:00:34.560 --> 00:00:37.730
+Average error falls by
+nearly thirty-nine percent.
+
+00:00:38.153 --> 00:00:43.329
+But of fifty-four episodes that should have
+triggered an alert, the new version misses two more.
+
+00:00:43.790 --> 00:00:45.787
+Open one of the two new misses.
+
+00:00:46.170 --> 00:00:49.255
+Here, the watch needs three
+high readings in a row.
+
+00:00:49.597 --> 00:00:53.769
+The first reading scores 46,
+just below the cutoff of 50.
+
+00:00:53.973 --> 00:00:58.509
+That delays the alert by two seconds.
+By then, the episode is over.
+
+00:00:58.827 --> 00:01:02.893
+Lower the cutoff to 46,
+and this alert arrives on time.
+
+00:01:03.307 --> 00:01:08.802
+Across all riders, we miss five fewer episodes,
+but trigger six more false alerts.
+
+00:01:09.327 --> 00:01:12.646
+I'd hold the release and test
+the timing on new wearers.
+
+00:01:13.217 --> 00:01:16.835
+On the personal side,
+what happens when you switch devices?
+
+00:01:17.110 --> 00:01:21.411
+Preview a file, check for gaps,
+then save the records in this browser.
+
+00:01:21.757 --> 00:01:25.972
+Compare this week's sleep with last
+week's, even if you switch devices.
+
+00:01:26.480 --> 00:01:29.565
+Reviewing your records
+earns accessories for Pip.
+
+00:01:29.857 --> 00:01:32.246
+You get the same reward on a rough week.
+
+00:01:32.813 --> 00:01:36.026
+A number is only useful if
+you know when to trust it.
+
