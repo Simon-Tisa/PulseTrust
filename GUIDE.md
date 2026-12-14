@@ -101,4 +101,4 @@ node tools/field-check.cjs
 
 Reiss, A., Indlekofer, I. & Schmidt, P. (2019). [PPG-DaLiA](https://doi.org/10.24432/C53890). UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations include aligned excerpts, wrist estimates, quality scores and event-level simulation. Retain attribution when redistributing the adapted data.
 
-Concept and portfolio direction by Zhongguo Cai. Prototype implementation, visual assets and signal analysis developed with AI assistance. The heart symbols reflect optical estimates, with synthesized audio cues following ECG beat annotations after reveal. There is no live monitoring. This educational prototype is not intended for medical use or device certification.
+Product concept and design direction by Zhongguo Cai. The heart symbols reflect optical estimates, with synthesized audio cues following ECG beat annotations after reveal. There is no live monitoring. This educational prototype is not intended for medical use or device certification.

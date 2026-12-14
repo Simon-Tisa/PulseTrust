@@ -512,6 +512,16 @@ window.PulseWorkbench = function(outer) {
   // One dot per scored ECG episode. Preserve episode order across version changes.
   let reportAxis='mae', reportVersion=2, reportPage=0, guidedReplay=false;
   let detailsOpen=false, rulesOpen=false;
+  // Permalinks for the public demonstration. Resolve only two fixed, bundled samples.
+  // Local imports and expired-session notices retain their original behavior.
+  if (!expired && typeof location.search==='string') {
+    const example=new URLSearchParams(location.search).get('sample');
+    if(example==='cycling' && location.hash==='#report') scope=4;
+    if(example==='late' && location.hash==='#decide') {
+      const run=demo.find(q=>q.id==='S7' && q.act===4 && q.rows.some(r=>r[0]===2484));
+      if(run){s=run;scope=4;sample(2484);guidedReplay=true}
+    }
+  }
   const dotLimit=320;
   function episodeMap(runs){
     const episodes=[];

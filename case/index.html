@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f2">
+<title>Two seconds late · PulseTrust</title>
+<meta name="description" content="Move one quality cutoff and see when a cycling alert arrives. A worked example with a replay of 3,424 wrist-signal windows.">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="case.css">
+<header><a class="logo" href="../#test"><img alt="" width="36" height="32" src="../assets/mark.svg">PulseTrust</a><nav aria-label="More from PulseTrust"><a href="../#test">Two-watch test</a><a href="../?sample=cycling#report">Full report <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+<div class="eyebrow">01 &nbsp; / &nbsp; The timing experiment</div>
+<div class="intro">
+<h1>Two seconds <em>late.</em></h1>
+<p>A watch needs three consecutive readings above 135 bpm to buzz. Each must also pass a quality check. What happens if we lower the cutoff?</p>
+</div>
+<noscript>This simulation needs JavaScript. <a href="https://github.com/Simon-Tisa/PulseTrust#decide-whether-to-ship">Read the results on GitHub.</a></noscript>
+<div id="experiment" hidden>
+<section class="top">
+<div class="board">
+<div class="boardhead"><strong>One rider</strong><span>S7 &nbsp;/&nbsp; CYCLING &nbsp;/&nbsp; V2 &nbsp;·&nbsp; BPM</span></div>
+<div class="timeline" id="timeline" role="img" aria-label="One ECG episode and the watch's four decisions"></div>
+<div class="readout"><strong id="decision"></strong><span id="explanation"></span></div>
+</div>
+<div class="control">
+<div><label for="threshold">Minimum quality score</label><div class="big"><output id="value" for="threshold">50</output><span> / 100</span></div></div>
+<div><input id="threshold" type="range" min="40" max="60" value="50" step="1" aria-describedby="hint">
+<div class="limits"><span>40</span><span>60</span></div></div>
+<p id="hint">Change the cutoff to <strong>46</strong>. Watch the first reading, then check the cost across all riders.</p>
+<div class="actions"><button type="button" id="try">Try 46 <span aria-hidden="true">↗</span></button><button type="button" id="reset">Reset to 50</button></div>
+</div>
+</section>
+<section class="cohort" aria-labelledby="group">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; The trade-off</div><h2 id="group">All 15 <em>riders.</em></h2><p>3,424 windows &nbsp;·&nbsp; 54 reference episodes</p></div>
+<div class="stats" id="results"></div>
+</section>
+<p class="sr" id="live" aria-live="polite" aria-atomic="true"></p>
+</div>
+<p id="fail" hidden>The recordings could not be loaded. <a href="https://github.com/Simon-Tisa/PulseTrust#decide-whether-to-ship">Read the results on GitHub.</a></p>
+<div class="more">
+<details><summary>How is a miss scored?</summary>
+<div class="notes">
+<p>The simulated watch updates every two seconds. It uses the motion-aware V2 estimate and a 0–100 signal quality score. The score measures spectral concentration and overlap with motion. It is not a probability. A held reading resets the count.</p>
+<p>Each ECG episode needs three or more consecutive updates outside the same side of a test band of 110–135 bpm. The chart shows the last three updates of one above-band episode and the update immediately after it. The timestamps are offsets within this ride.</p>
+<p>A same-side alert inside the episode counts as a match. An episode without a match is missed. An alert after the episode ends also counts as false. ECG is used only for evaluation. Repeat suppression is off.</p>
+<p>The range of 40–60 isolates this example. The whole cycling set is rescored after each change. One case was selected after inspection. The threshold of 46 is a demonstration, not a recommended setting. This is an engineering prototype for simulated alerts.</p>
+</div></details>
+<div class="links"><a href="../?sample=late#decide">Replay the original miss ↗</a><a href="../?sample=cycling#report">Open the default cycling report ↗</a></div>
+</div>
+</main>
+<footer><span>Adapted from <a href="https://doi.org/10.24432/C53890">PPG-DaLiA</a> · Reiss et al. (2019) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a href="https://github.com/Simon-Tisa/PulseTrust/tree/main/research">Methods and code ↗</a></footer>
+<script src="../data/cohort.js"></script><script src="../validation.js"></script><script src="case.js"></script>
+</html>

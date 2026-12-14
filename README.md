@@ -1,6 +1,6 @@
 <a href="https://simon-tisa.github.io/PulseTrust/#test"><img width="100%" src="media/cover.jpg" alt="PulseTrust. Two readings, both 61 bpm. Which would you trust?"></a>
 
-**[Try the two-watch test](https://simon-tisa.github.io/PulseTrust/#test)** · **[Open a sample archive](https://simon-tisa.github.io/PulseTrust/#archive)** · [Methods](research/README.md) · [User guide](GUIDE.md)
+**[Play the demo](https://simon-tisa.github.io/PulseTrust/#test)** · **[Change the alert rule](https://simon-tisa.github.io/PulseTrust/case/)** · **[Open a sample archive](https://simon-tisa.github.io/PulseTrust/#archive)** · [Methods](research/README.md) · [User guide](GUIDE.md)
 
 # PulseTrust
 
@@ -28,9 +28,11 @@ Across 3,424 overlapping cycling windows from 15 people, a motion-aware tracker 
 | False alerts | 19 | 21 | 7 |
 | Repeat alerts | 49 | 46 | 0 |
 
-**My decision is to hold the release.** Under these settings, V2 shows a reading only about a third of the time. To investigate, open the report details and select a missed episode. Try changing the quality cutoff or the required number of consecutive readings. Export a CSV to compare runs.
+**My decision is to hold the release.** Under these settings, V2 shows a reading only about a third of the time. [Replay one of the two new misses](https://simon-tisa.github.io/PulseTrust/?sample=late#decide). The alert arrives two seconds after the last above-band ECG update. That single delay produces both a miss and a false alert.
 
-[![Cycling review in the browser with lower error and two more missed episodes](media/review.jpg)](https://simon-tisa.github.io/PulseTrust/#report)
+[Lower the quality cutoff from 50 to 46](https://simon-tisa.github.io/PulseTrust/case/). This rescues the alert for rider S7. Across the same 15 riders, the lower cutoff reduces misses from 27 to 22 but raises false alerts from 21 to 27. I chose 46 after inspecting this example. It needs to be tested on new recordings.
+
+[![Cycling review in the browser with lower error and two more missed episodes](media/review.jpg)](https://simon-tisa.github.io/PulseTrust/?sample=cycling#report)
 
 The simulation uses an illustrative 110–135 bpm band, three consecutive updates and a quality cutoff of 50. The score measures spectral concentration and motion overlap. It is not a probability. The product and the alert policy are research prototypes for engineering review only.
 
@@ -77,7 +79,7 @@ python3 research/test_records.py
 
 ## Scope and credits
 
-**Zhongguo Cai** · Product concept, engineering questions, interaction direction and evaluation review. I used AI assistance for implementation, signal analysis, visual development and the narrated demonstration. The watch is an illustrative model. The replays use recorded research signals. The personal samples are synthetic. No commercial device was benchmarked and the prototype is not intended for medical decisions.
+**Zhongguo Cai** · Product concept, interaction design direction and evaluation criteria. The watch is an illustrative model. The replays use recorded research signals. The personal samples are synthetic. No commercial device was benchmarked and the prototype is not intended for medical decisions.
 
 **Data** · Reiss, A., Indlekofer, I. & Schmidt, P. (2019). [PPG-DaLiA](https://doi.org/10.24432/C53890), UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This project excerpts and aligns recordings, derives features and optical estimates, and simulates alert outcomes. [Study and limitations](research/README.md) · [Bundled software and font licenses](vendor/).
 
