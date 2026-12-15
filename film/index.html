@@ -9,17 +9,20 @@
 <meta property="og:title" content="Two seconds late | PulseTrust">
 <meta property="og:image" content="https://simon-tisa.github.io/PulseTrust/film/poster.jpg">
 <link rel="icon" href="../assets/mark.svg">
-<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="screen.css?v=20261215-2">
 </head>
 <body>
-<header><a class="logo" href="../#test"><img alt="" width="32" height="32" src="../assets/mark.svg">PulseTrust</a><nav aria-label="Project"><a href="../case/">Timing experiment</a><a href="../#test">Open demo <span aria-hidden="true">↗</span></a></nav></header>
+<header><a class="logo" href="../index.html#test"><img alt="" width="32" height="32" src="../assets/mark.svg">PulseTrust</a><nav aria-label="Project"><a href="../case/index.html">Timing experiment</a><a href="../index.html#test">Open demo <span aria-hidden="true">↗</span></a></nav></header>
 <main>
 <div class="screening">
+<div class="film-column">
 <div class="screen">
-<video src="../media/PulseTrust.mp4" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Two seconds late, narrated in English with open captions" aria-describedby="film-caption">
-<a href="../media/PulseTrust.mp4">Play MP4</a>
+<video src="../media/PulseTrust.mp4?v=20261215-2" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Two seconds late, narrated in English with open captions" aria-describedby="film-caption audio-note">
+<a href="../media/PulseTrust.mp4?v=20261215-2">Play MP4</a>
 </video>
 <button type="button" id="play" hidden aria-label="Play Two seconds late"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M11 6 32 19 11 32Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="currentColor"/></svg></button>
+</div>
+<p id="audio-note"><strong>Audio note:</strong> Spoken narration uses synthesized voiceover from my script; all analysis, evaluation criteria, and engineering decisions are my own.</p>
 </div>
 <div class="chapters">
 <div class="label">01:37 &nbsp; / &nbsp; Zhongguo Cai</div>
@@ -33,15 +36,15 @@
 </div>
 </div>
 </div>
-<div class="after"><p id="film-caption">English audio and captions</p><div class="downloads"><a href="../media/PulseTrust.mp4">Open MP4</a><a download="PulseTrust.vtt" href="English.vtt">Captions (.vtt)</a></div></div>
+<div class="after"><p id="film-caption">English audio and captions</p><div class="downloads"><a href="../media/PulseTrust.mp4?v=20261215-2">Open MP4</a><a download="PulseTrust.vtt" href="English.vtt?v=20261215-2">Captions (.vtt)</a></div></div>
 <div class="details">
 <article>
 <h2>Would you ship it?</h2>
 <p>A wrist algorithm improves average accuracy but misses more cycling alerts. Follow the replay, then decide which tradeoff you would accept.</p>
-<a class="run" href="../case/">Try the cutoff yourself <span aria-hidden="true">↗</span></a>
+<a class="run" href="../case/index.html">Try the cutoff yourself <span aria-hidden="true">↗</span></a>
 </article>
 <div>
-<details><summary>Read the transcript</summary><h3>00:00 &nbsp; Two readings of 61</h3><p>Both watches say sixty-one. Which reading would you trust? These are two moments in the same person's day. When the wearer was reading, a chest ECG showed 60 beats a minute. On a bike ride, it showed 125.</p>
+<details><summary>Read the transcript</summary><h3>00:00 &nbsp; Two readings of 61</h3><p>Both watches say 61. Which reading would you trust? These are two moments in the same person's day. When the wearer was reading, a chest ECG showed 60 beats a minute. On a bike ride, it showed 125.</p>
 <h3>00:16 &nbsp; Inside the watch</h3><p>PulseTrust helps wearable teams investigate errors like this. The first algorithm picks the strongest rhythm in the wrist signal. The second uses motion and recent readings to track a more plausible pulse.</p>
 <h3>00:30 &nbsp; The release test</h3><p>Let's check both versions on cycling data from fifteen people. Average error falls by nearly thirty-nine percent. But of fifty-four episodes that should have triggered an alert, the new version misses two more.</p>
 <h3>00:44 &nbsp; Two seconds late</h3><p>Open one of the two new misses. Here, the watch needs three high readings in a row. The first reading scores 46, just below the cutoff of 50. That delays the alert by two seconds. By then, the episode is over.</p>

@@ -1,6 +1,13 @@
 (function(){
 "use strict";
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+// Use sibling previews when opening the complete local folder. The standalone file keeps its public links.
+if(location.protocol==='file:' && document.querySelector('script[src="app.js"], script[src^="app.js?"]')){
+ for(const link of all('footer .showcase')){
+   const page=new URL(link.href).pathname.split('/').filter(Boolean).pop();
+   if(page==='case'||page==='film')link.href='./'+page+'/index.html'
+ }
+}
 const db=window.PULSE_RECORDS, fig=window.fig, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let page='', lang='en',copy=COPY.en, pick=-1, hover=-1,scene, t=2.12, playing=!reduce, clip=2, sec=18, labPlaying=false, gate=50;
 let yaw=reduce?0:.17,pitch=reduce?0:-.12,tx=0,ty=0,drag=null,zoom=0,split=1,splitTo=1,dirty=true,hoverCount=0, elapsed=0,sound=false,audio;

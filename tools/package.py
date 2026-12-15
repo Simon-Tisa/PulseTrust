@@ -22,6 +22,8 @@ def script(match):
             js=js.replace("'"+item+"'", "'"+uri(item)+"'")
     return '<script>\n'+js.replace('</script','<\\/script')+'\n</script>'
 doc=(base/'index.html').read_text()
+# Static asset versions are cache keys on Pages, not local filenames in the offline bundle.
+doc=re.sub(r'(?<=\.js)\?v=[a-zA-Z0-9._-]+(?=")|(?<=\.css)\?v=[a-zA-Z0-9._-]+(?=")', '', doc)
 css=(base/'style.css').read_text()
 css=re.sub(r'url\((vendor/[^)]+\.woff2)\)',lambda m:'url("'+uri(m[1])+'")',css)
 doc=doc.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')

@@ -437,16 +437,28 @@ function offerUnlock(resume){
 }
 const unlockBtn=()=>account?'':`<button type="button" class="pt-quick" data-do="unlock-import" hidden>${L('Unlock an existing profile','解锁已有档案并追加')} ↗</button>`;
 const indicator=step=>`<div class="pt-progress" aria-label="${L('Import steps','导入进度')}">${[L('Select file','选文件'),L('Preview','预览'),L('Save','保存')].map((s,i)=>`<span ${i===step?'aria-current="step"':''} class="${i<=step?'reached':''}">${i<step?'✓':i+1} ${s}</span>`).join('')}</div>`;
+// Same 14 synthetic nights as the film. Parse from CSV in memory, never persist.
+function practiceFile(){
+ const rows=['Cycle start time,Resting heart rate (bpm),Blood oxygen %,Sleep onset,Wake onset,Asleep duration (min)'];
+ const day=n=>'2026-05-'+String(n).padStart(2,'0');
+ for(let i=0;i<14;i++){
+   const start=day(i+7)+' 23:00:00';
+   rows.push([start,61+i%5,97+i%3,start,day(i+8)+' 07:00:00',430+i%6*7].join(','))
+ }
+ return new File([rows.join('\n')+'\n'],'physiological_cycles.csv',{type:'text/csv'})
+}
 function imports(chosen=''){
  const guide=WearableGuide(L);
- panel(L('Import wearable data','导入设备数据'),`${indicator(0)}${guide.markup}
+ const importToken=panel(L('Import wearable data','导入设备数据'),`${indicator(0)}
+ <button type="button" id="pt-try-whoop">${L('Try synthetic WHOOP sample','试用 WHOOP 合成示例')}${icon('arr')}</button>
+ ${guide.markup}
  <label class="pt-drop">
    <input required id="pt-file" type="file" accept=".zip,.xml,.fit,.csv" aria-label="${L('Choose a wearable file','选择穿戴设备文件')}">
    <b>${L('Drop a file or tap to browse','将文件拖到这里，或点击选择')}</b>
    <span>ZIP · XML · FIT · CSV</span>
  </label>
  <details class="pt-dates"><summary>${L('Filter dates · optional','限定日期范围 · 可选')}</summary><div class="pt-row"><label>${L('From','起始')}${dateInput('pt-since','',false)}</label><label>${L('To','结束')}${dateInput('pt-until','',false)}</label></div></details>
- <div class="pt-local">${lockIcon()}${account?esc(account.box.alias)+' · '+L('Local only','仅在本机保存'):L('Processed locally','仅在本机处理')}${unlockBtn()}${!account&&page==='archive'?action('insights',L('No file? Try the demo','没带文件？看示例'),'pt-quick pt-demo-shortcut'):''}</div>
+ <div class="pt-local">${lockIcon()}${account?esc(account.box.alias)+' · '+L('Local only','仅在本机保存'):L('Processed locally','仅在本机处理')}${unlockBtn()}${!account&&page==='archive'?action('insights',L('Sample weekly review','查看示例周报'),'pt-quick pt-demo-shortcut'):''}</div>
  <progress hidden id="pt-progress" max="1"></progress>`,L('Preview records','预览记录')+icon('arr'),async()=>{
    const progress=$('#pt-progress');progress.hidden=false;
    const file=$('#pt-file').files[0];
@@ -458,6 +470,22 @@ function imports(chosen=''){
  const extensions={apple:'ZIP · XML',garmin:'CSV · FIT · ZIP',whoop:'ZIP · CSV',oura:'ZIP · CSV',other:'CSV'};
  const hints=()=>extensions[chosen]||'ZIP · XML · FIT · CSV';
  guide.bind(dialog,chosen,id=>{chosen=id;if(!input.files.length)label.querySelector('span').textContent=hints()});
+ const practice=$('#pt-try-whoop');
+ practice.onclick=async()=>{
+   if(busy||input.files.length)return;
+   const form=input.form;busy=true;form.classList.add('pt-busy');
+   try{
+     const file=practiceFile(),batch=await HealthImport.parse(file,lang,()=>{},{preview:true});
+     if(importToken===token){
+       batch.label=file.name;
+       preview(batch,'whoop',{},'',true)
+     }
+   }catch(err){
+     if(importToken===token)form.querySelector('.pt-error').textContent=message(err)
+   }finally{
+     if(importToken===token){busy=false;form.classList.remove('pt-busy')}
+   }
+ };
  const idle=L('Choose device file','选择设备文件')+icon('arr');
  const activeLabel=submit.innerHTML;
  submit.innerHTML=idle;
@@ -466,7 +494,7 @@ function imports(chosen=''){
    const file=input.files[0];
    label.querySelector('b').textContent=file?.name||L('Drop a file or tap to browse','将文件拖到这里，或点击选择');
    label.querySelector('span').textContent=file?L('Choose another file','点击更换文件'):hints();
-   label.classList.toggle('picked',!!file);
+   label.classList.toggle('picked',!!file);practice.hidden=!!file;
    if(file)label.scrollIntoView({block:'nearest'});
    dialog.querySelector('.pt-error').textContent='';submit.innerHTML=file?activeLabel:idle;
    const demo=dialog.querySelector('.pt-demo-shortcut');if(demo)demo.hidden=!!file
@@ -481,7 +509,7 @@ function imports(chosen=''){
    }else imports(chosen)
  })
 }
-function preview(batch,chosen,settings={},focus=''){
+function preview(batch,chosen,settings={},focus='',practice=false){
  const position=focus?dialog.querySelector('.pt-scroll')?.scrollTop||0:0;
  const another=action('import',L('Choose another file','重新选文件'),'pt-link');
  const retry=()=>{dialog.querySelector('[data-do=import]').onclick=e=>{e.stopPropagation();if(!busy)imports(chosen)}};
@@ -491,7 +519,7 @@ function preview(batch,chosen,settings={},focus=''){
    retry();return
  }
  const prepared=T.prepare(batch,settings),{records,reasons,skipped,floating,ratios}=prepared;
- const prior=account?data:S.empty(),owner=account;
+ const prior=account&&!practice?data:S.empty(),owner=account;
  const legacy=T.align(prior,records,settings.legacy);
  const result=S.merge(legacy.data,legacy.blocked?[]:records,settings.policy);
  const ready=!legacy.blocked&&!prepared.blocked&&!result.unresolved;
@@ -504,7 +532,7 @@ function preview(batch,chosen,settings={},focus=''){
    if(!sample.has(r.metric)||sample.get(r.metric).date<r.date)sample.set(r.metric,r);
  }
  const {added,updated,duplicates,conflicts}=result,aligned=legacy.blocked?0:legacy.count,changed=added+updated+aligned>0;
- const bonus=ready?G.addImport(result):0;
+ const bonus=ready&&!practice?G.addImport(result):0;
  const summary={added,updated,first,end,bonus,latest,aligned};
  const counts=[[L('New records','新增记录'),added],[L('Duplicates','重复记录'),duplicates],[L('Skipped / outside dates','跳过 / 日期范围外'),skipped+' / '+batch.filtered]];
  const reasonLabels={metric:L('Unsupported metric','未支持的指标'),time:L('Invalid time or date','日期或时间无效'),duration:L('Minutes exceed the time interval. Check start and end times.','时长与起止时间不符，请检查分钟数和时间。'),value:L('Invalid value or unit','数值或单位错误'),columns:L('Column mismatch','列数不符'),other:L('Unsupported or incomplete entry','不支持或内容不完整'),oxygen:L('SpO₂ values at or below 1 excluded','未计入的血氧小数'),steps:L('Invalid step interval or type','步数类型或时段无效')};
@@ -514,7 +542,7 @@ function preview(batch,chosen,settings={},focus=''){
  const stepTypes=[['interval',L('Intervals · add each increase','分时增量 · 按时段累加')],['total',L('Daily totals · keep one per day','累计总数 · 每天保留一个值')]];
  if(prepared.needsStepType)stepTypes.unshift(['',L('Choose how to count steps','请选择步数计法')]);
  const choices=[
-   floating?prompt('zone',L(num(floating)+' records without a time zone',num(floating)+' 条记录缺少时区，按以下时区保存'),zones(),settings.zone||'local'):'',
+   floating?prompt('zone',L(num(floating)+' records without a time zone',num(floating)+(practice?' 条记录缺少时区，按以下时区预览':' 条记录缺少时区，按以下时区保存')),zones(),settings.zone||'local'):'',
    legacy.count?`<div class="pt-clashes"><p>${esc(legacy.example.source)} · ${legacy.example.date}${legacy.count>1?' …':''}</p>
      ${prompt('legacy',L('Check for duplicates. Choose the original time zone for '+num(legacy.count)+(legacy.count===1?' older record.':' older records.'),num(legacy.count)+' 条旧记录可能重叠。请选择它们原来的时区以核对重复项。'),[['',L('Choose original time zone','选择旧记录所在时区')],...zones()],settings.legacy||'')}
      ${legacy.invalid?`<p role="alert">${L('That zone does not fit these times. Check the original offset.','该时区与旧记录的时间不符，请核对当时的时差。')}</p>`:''}</div>`:'',
@@ -526,7 +554,7 @@ function preview(batch,chosen,settings={},focus=''){
  const title=!ready?L('Check these records','有记录需要核对'):changed?L('Review your import','核对导入记录'):L('Already saved','记录已收录');
  const expected={apple:'Apple',garmin:'Garmin',oura:'Oura',whoop:'WHOOP',other:'CSV'}[chosen];
  const warn=expected&&!batch.format.startsWith(expected);
- const format=esc(batch.format);
+ const format=(practice?L('Synthetic · ','合成示例 · '):'')+esc(batch.format);
  const units=r=>r.metric==='sleep'?L('min','分钟'):unit(r.metric);
  // Use the actual merged days, including any existing values and the selected policy.
  const previewRows=ready?result.data.records.filter(r=>sample.get(r.metric)?.date===r.date):[];
@@ -539,6 +567,12 @@ function preview(batch,chosen,settings={},focus=''){
    sampleRows.push({...r,value,source:names.length===1?names[0]:num(names.length)+L(' sources',' 个来源')})
  }
  const row=r=>`<div class="pt-reading"><span>${name(r.metric)} · ${r.date}<small>${esc(r.source)}</small></span><strong>${num(r.value)} ${units(r)}</strong></div>`;
+ const sampleNote=()=>{
+   const map=S.index(result.data).map;
+   const a=map.get('2026-05-13')?.values.sleep,b=map.get('2026-05-20')?.values.sleep;
+   const diff=Number.isFinite(a)&&Number.isFinite(b)?L(`May 13 → 20: ${a} → ${b} min of sleep. `,`5 月 13 日 → 20 日，睡眠从 ${a} 分钟变为 ${b} 分钟。`):'';
+   return diff+L('Preview only. No records saved or coins earned.','仅供预览，不写入档案或发放金币。')
+ };
  panel(title,`${indicator(1)}
    <div class="pt-source"><b title="${esc(batch.label)}">${format}</b><span>${first===end?end:first+' — '+end}</span></div>
    ${warn?`<p class="pt-caution">${L('You selected '+expected+'. File contents match '+batch.format+'.','你选择了 '+expected+'，文件内容识别为 '+batch.format+'。')}</p>`:''}
@@ -547,27 +581,28 @@ function preview(batch,chosen,settings={},focus=''){
    <div class="pt-formats">${legacy.blocked?`<p>${L('Check times first','等待时区确认')}<b>—</b></p>`:counts.map(([l,v])=>`<p>${l}<b>${typeof v==='number'?num(v):v}</b></p>`).join('')}${updated?`<p>${L('Existing records updated','将更新已有记录')}<b>${num(updated)}</b></p>`:''}</div>
    ${sampleRows.length?`<div class="pt-peek"><small>${L('After import · latest day per metric','导入后 · 各指标最近一天的汇总')}</small>${row(sampleRows[0])}${sampleRows.length>1?`<details><summary>${L('Preview all ','预览全部 ')}${num(sampleRows.length)} ${L('metrics','项指标')}</summary>${sampleRows.slice(1).map(row).join('')}</details>`:''}</div>`:''}
    ${bonus?`<p class="pip-import">+${bonus} ${L('coins for Pip after saving · once per day','啵芽金币 · 保存后领取，每天一次')}</p>`:''}
-   <p>${!ready?(records.length||ratios&&!settings.oxygen?L('Resolve the choices above before saving.','请先确认上面的选项，再保存。'):L('No usable records. Check the file or choose another.','没有可保存的记录，请核对数据或更换文件。')):account?(changed?L('Save to ','将保存至 ')+esc(account.box.alias):L('No new records. Duplicates will be skipped.','没有新数据，重复记录将自动跳过。')):L('Save to a private profile. Demo data stays separate.','将记录保存在本机加密档案，演示数据不会混入。')}</p>
-   <div class="pt-row">${another}${unlockBtn()}</div>`,account?(changed||!ready?L('Confirm & save','确认保存'):L('View archive','查看档案')):L('Set up a new profile','新建档案并导入'),async()=>{
+   <p>${practice?sampleNote():!ready?(records.length||ratios&&!settings.oxygen?L('Resolve the choices above before saving.','请先确认上面的选项，再保存。'):L('No usable records. Check the file or choose another.','没有可保存的记录，请核对数据或更换文件。')):account?(changed?L('Save to ','将保存至 ')+esc(account.box.alias):L('No new records. Duplicates will be skipped.','没有新数据，重复记录将自动跳过。')):L('Save to a private profile. Demo data stays separate.','将记录保存在本机加密档案，演示数据不会混入。')}</p>
+   <div class="pt-row">${another}${practice?'':unlockBtn()}</div>`,practice?L('Close sample','关闭示例'):account?(changed||!ready?L('Confirm & save','确认保存'):L('View archive','查看档案')):L('Set up a new profile','新建档案并导入'),async()=>{
+     if(practice)return close();
      if(!ready)return;
      if(owner!==account||changing)throw Error('conflict');
      if(!account)return create(result.data,false,summary);
      const saved=changed||duplicates?await S.update(account,result.data):account;
      switchTo(saved,summary,changed?prior:null)
    });
- dialog.querySelector('[type=submit]').disabled=!ready;
+ dialog.querySelector('[type=submit]').disabled=!practice&&!ready;
  retry();
  dialog.querySelectorAll('[data-setting]').forEach(el=>el.onchange=()=>{
    if(busy)return;
    const key=el.dataset.setting,opts={...settings,[key]:el.value};
    if(key!=='policy')delete opts.policy;
-   preview(batch,chosen,opts,key)
+   preview(batch,chosen,opts,key,practice)
  });
  if(focus){
    dialog.querySelector('.pt-scroll').scrollTop=position;
    dialog.querySelector('#pt-'+focus)?.focus({preventScroll:true});
  }
- offerUnlock(()=>{const opts={...settings};delete opts.policy;preview(batch,chosen,opts)})
+ if(!practice)offerUnlock(()=>{const opts={...settings};delete opts.policy;preview(batch,chosen,opts)})
 }
 function act(key){
  if(active(key)){go(key);return}

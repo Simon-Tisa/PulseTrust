@@ -135,7 +135,7 @@ aside .textlink{margin-top:13px;color:var(--ink)}
 html[lang=zh] h1,html[lang=zh] h2{font-weight:600;letter-spacing:-.045em;line-height:1.12}html[lang=zh] h1{font-size:clamp(46px,5.2vw,94px)}
 html[lang=zh] h1 em{font-style:normal;font-weight:600}html[lang=zh] .lede{line-height:1.65}
 html[lang=zh] .label,html[lang=zh] .rotation,html[lang=zh] .micro,html[lang=zh] .stats span{font-family:inherit}
-@media(min-width:1050px) and (max-height:780px){
+@media(min-width:1050px) and (max-height:820px){
 header{height:70px}.hero{min-height:480px}.player{min-height:102px}footer{min-height:44px}
 h1{font-size:min(5.65vw,10.5vh);margin:20px 0}.intro{padding:28px 0}.object{width:60%;right:-2%}
 #result h1{font-size:55px}.lede{font-size:18px}.pick,.primary{height:50px}
@@ -266,3 +266,6 @@ footer .showcase svg{color:#c34112}
  body:not(.standalone) footer a svg{flex:none}
 }
 @media print{footer .showcase{display:none}}
+
+/* Hash navigation should bring the masthead along with the selected view. */
+main>section{scroll-margin-block-start:240px}

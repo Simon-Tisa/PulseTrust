@@ -49,18 +49,18 @@ window.PulseWorkbench = function(outer) {
   }
   sample();
   function snapshot(){
-    return {src,list,s,pos,scope,version,reportAxis,reportVersion,reportPage,peoplePage,detailsOpen,rulesOpen,invalidTargets:{...invalidTargets},params:{...p}};
+    return {src,list,s,pos,scope,mapPerson,version,reportAxis,reportVersion,reportPage,peoplePage,detailsOpen,rulesOpen,invalidTargets:{...invalidTargets},params:{...p}};
   }
   function activate(data){
     pause();
-    ({src,list,s,pos,scope,version,reportAxis,reportVersion,reportPage,peoplePage}=data);
+    ({src,list,s,pos,scope,mapPerson='',version,reportAxis,reportVersion,reportPage,peoplePage}=data);
     Object.assign(p,data.params);invalidTargets={...data.invalidTargets};
     guidedReplay=false;focusEvent=false;detailsOpen=!!data.detailsOpen;rulesOpen=!!data.rulesOpen;
     if(!local())outer.gate(p.gate);
   }
   function fromLab(at,cut){
     if(local()||expired){guidedReplay=local();return}
-    scope=0;reportPage=0;peoplePage=0;
+    scope=0;mapPerson='';reportPage=0;peoplePage=0;
     s=demo.find(d=>d.id==='S10'&&d.rows[0][0]<=at&&d.rows.at(-1)[0]>=at)||demo[0];
     sample(at);p.gate=cut;focusEvent=false;
   }
@@ -99,7 +99,8 @@ window.PulseWorkbench = function(outer) {
   function title(){
     const H=page==='arena'?t('Two algorithms, <em>one wrist.</em>','同一只手腕，两种算法。'):
       page==='decide'?t('Should the watch <em>buzz?</em>','这次，手表该提醒吗？'):t('Release <em>review.</em>','版本评测报告');
-    const label=page==='arena'?t('01 / Algorithm comparison','01 / 算法对比'):page==='decide'?t('02 / Alert simulation','02 / 提醒策略模拟'):t('03 / V1 → V2 · Alert simulation','03 / V1 → V2 · 提醒模拟');
+    const step=page==='arena'?1:page==='decide'?2:3;
+    const label=t('Release review · '+step+' of 3','发布评审 · 第 '+step+' 步 / 共 3 步');
     const people=[...new Set(list.map(x=>x.id))];
     const counts=new Array(9).fill(0);for(const a of list)if(a.id===s.id)counts[a.act]++;
     const options=list.map((a,i)=>a.id===s.id?`<option value="${i}" ${a===s?'selected':''}>${aName(a.act)}${counts[a.act]>1?' · '+time(a.rows[0][0]):''}</option>`:'').join('');
@@ -113,7 +114,7 @@ window.PulseWorkbench = function(outer) {
     ${page!=='report'&&(s.id.length>6||counts[s.act]>1)?`<div class="wk-full-id noprint">${s.id} · ${aName(s.act)} · ${time(s.rows[0][0])} – ${time(s.rows.at(-1)[0])}</div>`:''}
     ${local()?`<div class="ownData noprint"><span><b>${esc(src.label)}</b> · ${src.ref} · ${t('Cleared on refresh','刷新后清除')}</span><button id="backSample">${t('View sample','切到示例')}</button></div>`:
       savedLocal?`<div class="demoData noprint"><span>${t('Viewing the built-in sample','正在查看内置示例')}</span><button id="resumeCSV">${t('Return to local data','返回本地评测')} · ${savedLocal.src.ref}</button></div>`:
-        `<div class="wk-sample noprint"><span>${t('Sample','示例数据')} · PPG-DaLiA</span>${page!=='report'?`<button type="button" id="jumpReview">${t('View report','查看评测报告')} ↗</button>`:''}</div>`}`;
+        `<div class="wk-sample noprint"><span>${t('Sample','示例数据')} · PPG-DaLiA</span>${page!=='report'?`<div class="wk-route">${page==='arena'?`<button type="button" id="jumpAlerts">${t('Simulate alerts','模拟提醒')} →</button>`:''}<button type="button" id="jumpReview">${t('Review all 15 participants','查看全部 15 人的报告')} ↗</button></div>`:''}</div>`}`;
   }
   function downloadFile(name,str){
     const u=URL.createObjectURL(new Blob(['\ufeff',str],{type:'text/csv;charset=utf-8'}));
@@ -222,10 +223,11 @@ window.PulseWorkbench = function(outer) {
   }
   function selector(){
     $('#dataOpen').onclick=dataDialog;
-    if($('#jumpReview'))$('#jumpReview').onclick=()=>{scope=0;reportPage=0;peoplePage=0;outer.go('report')};
+    if($('#jumpAlerts'))$('#jumpAlerts').onclick=()=>outer.go('decide');
+    if($('#jumpReview'))$('#jumpReview').onclick=()=>{scope=0;mapPerson='';reportPage=0;peoplePage=0;outer.go('report')};
     if($('#backSample'))$('#backSample').onclick=switchData;
     if($('#resumeCSV'))$('#resumeCSV').onclick=switchData;
-    if(page==='decide')ui.querySelector('.onward').onclick=()=>{scope=0;reportPage=0;peoplePage=0};
+    if(page==='decide')ui.querySelector('.onward').onclick=()=>{scope=0;mapPerson='';reportPage=0;peoplePage=0};
     if(page==='report')return;
     $('#person').onchange=e=>{
       const options=list.filter(x=>x.id===e.target.value);
@@ -523,6 +525,8 @@ window.PulseWorkbench = function(outer) {
     }
   }
   const dotLimit=320;
+  // The participant filter only changes the episode map, never the report or export.
+  let mapPerson='';
   function episodeMap(runs){
     const episodes=[];
     for(const session of runs){
@@ -536,14 +540,20 @@ window.PulseWorkbench = function(outer) {
     return episodes;
   }
   function dotSummary(runs,previous){
-    const data=episodeMap(runs), m=reportVersion===1?summary.a:summary.b;
+    const ids=[...new Set(runs.map(run=>run.id))];
+    if(!ids.includes(mapPerson))mapPerson='';
+    const data=episodeMap(mapPerson?runs.filter(run=>run.id===mapPerson):runs);
+    const hit=data.reduce((n,event)=>n+(event.kind==='hit'?1:0),0);
+    const m={hit,miss:data.length-hit};
     const pages=Math.ceil(data.length/dotLimit);
     reportPage=Math.min(Math.max(0,pages-1),reportPage);
     const offset=reportPage*dotLimit, dots=data.slice(offset,offset+dotLimit);
-    const hint=t('Select a dot to replay the alert decision','点击圆点，回放提醒判定');
+    const hint=mapPerson?t('Map only · Select a dot to replay. Report totals unchanged.','仅筛选圆点图 · 点击回放，报告总数不变。'):t('Select a dot to replay the alert decision','点击圆点，回放提醒判定');
     const detail=e=>e.session.id+' · '+aName(e.session.act)+' · +'+time(e.i*2)+' · '+kind(e.kind);
     $('#episodeMap').innerHTML=`<div class="dot-controls">
-      <span>${num(data.length)} ${t('ECG episodes','个心电参考事件')}</span>
+      <span aria-live="polite">${num(data.length)} ${t('ECG episodes','个心电参考事件')}</span>
+      ${ids.length>1?`<select class="noprint" id="mapPerson" aria-label="${t('Filter episode map by participant','按受试者筛选事件图')}" title="${t('Filter the map only. Report totals stay the same.','仅筛选圆点图，报告总数不变。')}">
+        <option value="">${t('Map: All participants','图中：全部受试者')}</option>${ids.map(id=>`<option value="${esc(id)}" ${id===mapPerson?'selected':''}>${t('Map: ','图中：')}${esc(id)}</option>`).join('')}</select>`:''}
       <div>${[1,2].map(v=>`<button data-version-map="${v}" aria-pressed="${v===reportVersion}">V${v}</button>`).join('')}</div>
       </div>
       <div class="dot-field" style="--columns:${Math.min(40,Math.max(10,Math.ceil(Math.sqrt(dots.length*5))))}" role="group" aria-label="${t('Replay episodes','回放事件')}">
@@ -554,6 +564,10 @@ window.PulseWorkbench = function(outer) {
       </div>
       <div id="dotDetail">${dots.length?hint:t('No reference episodes under this rule','当前规则下没有心电参考事件')}</div>`;
     const field=$('.dot-field');
+    if($('#mapPerson'))$('#mapPerson').onchange=e=>{
+      mapPerson=e.target.value;reportPage=0;dotSummary(runs);
+      $('#mapPerson')?.focus({preventScroll:true})
+    };
     if(pages>1){
       $('#prevDots').onclick=()=>{reportPage--;dotSummary(runs)};
       $('#nextDots').onclick=()=>{reportPage++;dotSummary(runs)}
@@ -803,7 +817,7 @@ window.PulseWorkbench = function(outer) {
     if(page==='report'){
       reportBody();params();
       $('#editReviewRules').onclick=e=>{if(rulesOpen&&!checkTargets())return;rulesOpen=!rulesOpen;e.currentTarget.setAttribute('aria-expanded',rulesOpen)};
-      $('#scopeSelect').onchange=e=>{scope=+e.target.value;reportPage=0;peoplePage=0;reportBody()};$('#csvReport').onclick=()=>{if(checkTargets())exportReport()};
+      $('#scopeSelect').onchange=e=>{scope=+e.target.value;mapPerson='';reportPage=0;peoplePage=0;reportBody()};$('#csvReport').onclick=()=>{if(checkTargets())exportReport()};
       $('#printReport').onclick=()=>{if(checkTargets())window.print()};
     }else bindPlot();
   }

@@ -464,3 +464,17 @@ header:has(.pro-more[open]){z-index:15}
  .pt-dialog .pt-scroll .pt-drop b{font-size:14px}
 }
 
+
+@media screen and (min-width:1141px) and (max-width:1300px){
+ header .pro-nav{gap:clamp(17px,1.54vw,20px)}
+ header .pro-nav>a[aria-current]:before{left:-11px;width:6px;height:6px}
+ header .options{margin-left:16px}
+}
+@media screen and (min-width:1141px){
+ header,header nav,header .edition{flex-wrap:nowrap;white-space:nowrap}
+ header nav>a,header nav summary{white-space:nowrap;flex-shrink:0}
+}
+.pt-dialog #pt-try-whoop{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:11px 15px;
+ border:1px solid #bddbd2;background:#e5f0eb;color:#15584f;border-radius:12px;font-size:14px;font-weight:560;text-align:left}
+.pt-dialog #pt-try-whoop:hover{background:#d5eae2}
+.pt-dialog #pt-try-whoop svg{width:17px;height:17px;flex:none}

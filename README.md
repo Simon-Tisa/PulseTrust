@@ -28,7 +28,7 @@ Across 3,424 overlapping cycling windows from 15 people, a motion-aware tracker 
 | False alerts | 19 | 21 | 7 |
 | Repeat alerts | 49 | 46 | 0 |
 
-**My decision is to hold the release.** Under these settings, V2 shows a reading only about a third of the time. [Replay one of the two new misses](https://simon-tisa.github.io/PulseTrust/?sample=late#decide). The alert arrives two seconds after the last above-band ECG update. That single delay produces both a miss and a false alert.
+**My decision is to hold the release.** Under these settings, V2 shows a reading only about a third of the time. In the cycling report, change **Map: All participants** to **Map: S7**. The map shows five episodes for this rider (three matched, two missed). The report totals still cover all 15 riders. [Replay one of the two new misses](https://simon-tisa.github.io/PulseTrust/?sample=late#decide). The alert arrives two seconds after the last above-band ECG update. That single delay produces both a miss and a false alert.
 
 [Lower the quality cutoff from 50 to 46](https://simon-tisa.github.io/PulseTrust/case/). This rescues the alert for rider S7. Across the same 15 riders, the lower cutoff reduces misses from 27 to 22 but raises false alerts from 21 to 27. I chose 46 after inspecting this example. It needs to be tested on new recordings.
 
@@ -52,6 +52,8 @@ The [exploded view](https://simon-tisa.github.io/PulseTrust/#inside) illustrates
 [![The personal archive, a weekly review and Pip, shown with synthetic records](media/record.jpg)](https://simon-tisa.github.io/PulseTrust/#archive)
 
 Choose **Try a sample review** to explore synthetic history. Each bar on the rotating rings represents a day. Follow a bar into the timeline to inspect the original daily value. A weekly check-in earns accessories for Pip, a small companion. The reward is for reviewing the record, regardless of the numbers.
+
+In the [sample archive](https://simon-tisa.github.io/PulseTrust/#archive), choose **Import wearable data → Try synthetic WHOOP sample**. The same parser used for imports reads 14 nights and 42 measurements. Compare May 13 with May 20, change the time zone, then choose **Close sample**. No records are saved and no coins are earned.
 
 For your own files, begin with the [offline build](#run-locally). The import preview lists dates, measurements, overlaps and skipped rows **before** you save. Selected Apple Health, WHOOP, Oura and Garmin file layouts are supported. See [file formats and limits](research/health-import.md) before importing. These are manual file adapters tested with synthetic fixtures. There is no vendor login or automatic sync.
 
@@ -91,7 +93,9 @@ python3 research/test_records.py
 
 ## Scope and credits
 
-**Zhongguo Cai** · Product concept, interaction design direction and evaluation criteria. The watch is an illustrative model. The replays use recorded research signals. The personal samples are synthetic. No commercial device was benchmarked and the prototype is not intended for medical decisions.
+**Zhongguo Cai** · Problem framing, evaluation & alert-policy design, failure analysis, and verification. Web UI, 3D visuals, and film assembly were built with AI-assisted coding and voice-synthesis tools under my direction and review.
+
+The watch is an illustrative model. The replays use recorded research signals. The personal samples are synthetic. No commercial device was benchmarked and the prototype is not intended for medical decisions.
 
 **Data** · Reiss, A., Indlekofer, I. & Schmidt, P. (2019). [PPG-DaLiA](https://doi.org/10.24432/C53890), UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This project excerpts and aligns recordings, derives features and optical estimates, and simulates alert outcomes. [Study and limitations](research/README.md) · [Bundled software and font licenses](vendor/).
 
